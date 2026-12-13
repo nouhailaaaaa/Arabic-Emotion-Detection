@@ -6,7 +6,7 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from arabert.preprocess import ArabertPreprocessor
 
 # Chemin du modèle sauvegardé
-MODEL_PATH = "./saved_arabert_emotion"
+MODEL_PATH = "nouhailaaa-N/arabic-emotion-arabert"
 
 # Les 11 émotions
 EMOTIONS = [
