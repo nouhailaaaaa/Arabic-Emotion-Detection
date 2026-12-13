@@ -1,0 +1,7 @@
+streamlit==1.68.0
+torch
+transformers==5.27.1
+arabert
+numpy
+pandas
+huggingface_hub

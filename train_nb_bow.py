@@ -1,0 +1,41 @@
+
+import pandas as pd
+
+from sklearn.multiclass import OneVsRestClassifier
+from sklearn.naive_bayes import MultinomialNB
+
+from src.features.bow_features import create_bow_features
+from src.models.prepare_labels import prepare_labels, EMOTION_COLUMNS
+from src.models.evaluate_model import evaluate_model
+
+# 1. Charger les données
+train = pd.read_csv("data/processed/train_processed.csv")
+dev = pd.read_csv("data/processed/dev_processed.csv")
+
+# 2. Transformer les textes avec BoW
+X_train, X_dev, _, vectorizer = create_bow_features(
+    train["Processed_Tweet"],
+    dev["Processed_Tweet"],
+    dev["Processed_Tweet"]
+)
+
+# 3. Préparer les labels
+y_train = train[EMOTION_COLUMNS]
+y_dev = dev[EMOTION_COLUMNS]
+
+# 4. Construire et entraîner Naive Bayes
+print("Entraînement de Multinomial Naive Bayes avec BoW...")
+
+model = OneVsRestClassifier(
+    MultinomialNB(alpha=1.0)
+)
+
+model.fit(X_train, y_train)
+
+print("\nEntraînement terminé !")
+
+# 5. Prédictions
+y_pred = model.predict(X_dev)
+
+# 6. Évaluation
+evaluate_model(y_dev, y_pred, EMOTION_COLUMNS)
